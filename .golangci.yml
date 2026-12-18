@@ -29,7 +29,7 @@ linters:
     - errorlint
     - exhaustive
     # - exhaustruct
-    # - exhaustruct_v5
+    - exhaustruct_v5
     - exptostd
     - fatcontext
     - forbidigo
@@ -144,11 +144,13 @@ linters:
     embeddedstructfieldcheck:
       empty-line: false
       forbid-mutex: true
-    exhaustive_v5:
+    exhaustive:
       default-signifies-exhaustive: true
       default-case-required: true
-    exhaustruct:
+    exhaustruct_v5:
       allow-empty: true
+      ignore-patterns:
+        - '.*/http\.Cookie'
     funcorder:
       alphabetical: true
     gosec:
