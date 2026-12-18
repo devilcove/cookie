@@ -16,16 +16,16 @@ import (
 	"github.com/Kairum-Labs/should"
 )
 
+type CookieData struct {
+	Name string
+	ID   int
+}
+
 var (
 	good       []byte
 	bad        []byte
 	cookieName = "cookie-testing"
 )
-
-type CookieData struct {
-	Name string
-	ID   int
-}
 
 func TestMain(m *testing.M) {
 	var err error

@@ -1,60 +1,220 @@
 version: "2"
+run:
+  timeout: 5m
 linters:
-  default: all
-  disable:
+  default: none
+  enable:
+    #- arangolint
+    - asasalint
+    - asciicheck
+    - bidichk
+    - bodyclose
+    - canonicalheader
+    # - clickhouselint
+    - containedctx
+    - contextcheck
+    - copyloopvar
+    - cyclop
+    - decorder
     - depguard
-    - exhaustruct
-    - gochecknoglobals
+    # - dogsled
+    - dupl
+    - dupword
+    - durationcheck
+    - embeddedstructfieldcheck
+    - err113
+    - errcheck
+    - errchkjson
+    - errname
+    - errorlint
+    - exhaustive
+    # - exhaustruct
+    # - exhaustruct_v5
+    - exptostd
+    - fatcontext
+    - forbidigo
+    - forcetypeassert
+    - funcorder
+    - funlen
+    # - ginkgolinter
+    - gocheckcompilerdirectives
+    # - gochecknoglobals
+    - gochecknoinits
+    # - gochecksumtype
+    - gocognit
+    - goconst
+    - gocritic
+    - gocyclo
+    - godoclint
+    - godot
+    - godox
+    - goheader
+    - gomoddirectives
+    # - gomodguard
+    - gomodguard_v2
+    - goprintffuncname
     - gosec
+    - gosmopolitan
+    - govet
+    - grouper
+    - iface
+    - importas
+    - inamedparam
+    - ineffassign
+    - interfacebloat
+    - intrange
+    - iotamixing
+    - ireturn
+    # - lll
+    - loggercheck
+    - maintidx
+    - makezero
+    - mirror
+    - misspell
     - mnd
+    - modernize
     - musttag
-    - nlreturn
+    - nakedret
+    - nestif
+    - nilerr
+    - nilnesserr
+    - nilnil
+    # - nlreturn
     - noctx
-    - noinlineerr
-    - paralleltest
-    - testpackage
-    - wrapcheck
-    - wsl
-    - wsl_v5
+    # - noinlineerr
+    - nolintlint
+    - nonamedreturns
+    - nosprintfhostport
+    # - paralleltest
+    - perfsprint
+    - prealloc
+    - predeclared
+    # - promlinter
+    # - protogetter
+    - reassign
+    - recvcheck
+    - revive
+    - rowserrcheck
+    - sloglint
+    # - spancheck
+    - sqlclosecheck
+    - staticcheck
+    - tagalign
+    - tagliatelle
+    - testableexamples
+    # - testifylint
+    # - testpackage
+    - thelper
+    - tparallel
+    - unconvert
+    - unparam
+    - unqueryvet
+    - unused
+    - usestdlibvars
+    - usetesting
+    - varnamelen
+    - wastedassign
+    - whitespace
+    # - wrapcheck
+    # - wsl
+    # - wsl_v5
+    # - zerologlint
+
+
   settings:
-    errcheck:
-      exclude-functions:
-        - crypto/rand.Read
-        - io.WriteString
-    ireturn:
-      allow:
-        - error
-        - stdlib
-        - generic
+    decorder:
+      disable-dec-order-check: false
+    depguard:
+      rules:
+        all:
+          list-mode: lax
+          files:
+            - $all
+          deny:
+            - pkg: github.com/goccy/go-yaml
+              desc: "use go.yaml.in/yaml/v4"
+            - pkg: gopkg.in/yaml.v2
+              desc: "use go.yaml.in/yaml/v4"
+            - pkg: gopkg.in/yaml.v3
+              desc: "use go.yaml.in/yaml/v4"
+            - pkg: github.com/gin-gonic/gin
+              desc: use std lib
+            - pkg: github.com/stretchr/testify
+              desc: use github.com/Kairum-Labs/should
+    embeddedstructfieldcheck:
+      empty-line: false
+      forbid-mutex: true
+    exhaustive_v5:
+      default-signifies-exhaustive: true
+      default-case-required: true
+    exhaustruct:
+      allow-empty: true
+    funcorder:
+      alphabetical: true
+    gosec:
+      excludes:
+        - G115
+    revive:
+      enable-default-rules: true
+      rules:
+        - name: package-comments
+          disabled: true
     varnamelen:
-      max-distance: 15
       ignore-decls:
         - c Cookie
         - r *http.Request
+        - w *httptest.ResponseRecorder
         - w http.ResponseWriter
+    wsl_v5:
+      allow-whole-block: true
+      default: default
+      disable:
+        - assign
+        - branch
+        - if
+        - return
   exclusions:
     warn-unused: true
     generated: lax
     presets:
       #- comments
       - common-false-positives
-      - legacy
+      # - legacy
       - std-error-handling
     rules:
       - path: _test\.go
         linters:
-          - funlen
-          - revive
+         - errcheck
+         - funlen
+         - gochecknoglobals
+         - gosec
+         - mnd
+         - musttag
+         - noctx
+      - path: example/*
+        linters:
+          - errcheck
+          - forbidigo
+          - gosec
+          - mnd
+          - noctx
 formatters:
   enable:
     - gofumpt
     - golines
-  settings: 
+  settings:
     gofumpt:
-      extra-rules: true
-    #golines:
-     #max-len: 120
+      extra:
+        group-params: true
+        clothe-returns: true
+        balance-calls: true
   exclusions:
     warn-unused: true
-    #paths: _test\.go
     generated: lax
+issues:
+  max-same-issues: 0
+  max-issues-per-linter: 0
+  uniq-by-line: false
+output:
+  path-mode: "abs"
+

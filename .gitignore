@@ -1,0 +1,8 @@
+*
+!.gitignore
+!.golangci.yml
+!go.mod
+!go.sum
+!LICENCE
+!README.md
+!*.go

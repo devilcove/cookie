@@ -46,6 +46,11 @@ type Cookie struct {
 	Nonce  []byte
 }
 
+const (
+	byteLength = 8
+	keylength  = 32
+)
+
 var (
 	cookies = map[string]Cookie{}
 	// ErrNotInitialized is returned when attempting to operate on a cookie
@@ -66,7 +71,7 @@ func New(name string, age int64) error {
 	if _, ok := cookies[name]; ok {
 		return ErrExists
 	}
-	key := make([]byte, 32)
+	key := make([]byte, keylength)
 	rand.Read(key)
 	block, err := aes.NewCipher(key)
 	if err != nil {
@@ -166,7 +171,7 @@ func expired(in []byte, age int64) bool {
 }
 
 func addTimestamp(in []byte) []byte {
-	ts := make([]byte, 8, 8+len(in))
+	ts := make([]byte, byteLength, byteLength+len(in))
 	binary.BigEndian.PutUint64(ts, uint64(time.Now().Unix()))
 	return append(ts, in...)
 }
